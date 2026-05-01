@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pulse Music Player</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="player-panel" aria-label="Music player">
+      <div class="now-playing">
+        <canvas id="coverCanvas" class="cover-art" width="480" height="480" aria-label="Album artwork"></canvas>
+        <div class="track-copy">
+          <p class="eyebrow">Now playing</p>
+          <h1 id="trackTitle">Select a track</h1>
+          <p id="trackArtist">Artist</p>
+          <p id="trackAlbum" class="album">Album</p>
+        </div>
+      </div>
+
+      <audio id="audioPlayer"></audio>
+
+      <div class="timeline">
+        <span id="currentTime">0:00</span>
+        <input id="progressBar" type="range" min="0" max="100" value="0" step="0.1" aria-label="Seek through song">
+        <span id="duration">0:00</span>
+      </div>
+
+      <div class="controls">
+        <button id="prevButton" class="icon-button" type="button" aria-label="Previous track">
+          <span class="icon prev-icon" aria-hidden="true"></span>
+        </button>
+        <button id="playButton" class="play-button" type="button" aria-label="Play">
+          <span class="icon play-icon" aria-hidden="true"></span>
+        </button>
+        <button id="nextButton" class="icon-button" type="button" aria-label="Next track">
+          <span class="icon next-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="volume-row">
+        <button id="muteButton" class="icon-button small" type="button" aria-label="Mute">
+          <span class="icon volume-icon" aria-hidden="true"></span>
+        </button>
+        <input id="volumeSlider" type="range" min="0" max="1" value="0.75" step="0.01" aria-label="Volume">
+        <span id="volumeValue">75%</span>
+      </div>
+    </section>
+
+    <section class="playlist-panel" aria-label="Playlist">
+      <div class="playlist-header">
+        <div>
+          <p class="eyebrow">Library</p>
+          <h2>Playlist</h2>
+        </div>
+        <label class="file-button">
+          <input id="fileInput" type="file" accept="audio/*" multiple>
+          <span aria-hidden="true">+</span>
+          Add songs
+        </label>
+      </div>
+
+      <ul id="playlist" class="playlist"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
